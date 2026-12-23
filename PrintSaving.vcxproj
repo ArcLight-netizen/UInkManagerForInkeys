@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{B7C4E2A1-6F3D-4B8E-9C2A-5D1F8E7A6B30}</ProjectGuid>
+    <RootNamespace>PrintSaving</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <!-- 插件 ID 必须与 plugin.json 的 id 一致；SDK 的 props/targets 会用到它。 -->
+    <InkeysPluginId>printsaving.inkeys</InkeysPluginId>
+    <!-- Inkeys 插件 SDK 目录（其下应有 build\Inkeys.Plugin.props 与 build\Inkeys.Plugin.targets）。
+         可通过环境变量 InkeysPluginSdkPath 覆盖；不存在时下面的条件导入会跳过，工程仍可用自带的 src\abi.h 构建。 -->
+    <InkeysPluginSdkPath Condition="'$(InkeysPluginSdkPath)' == ''">$(MSBuildThisFileDirectory)..\InkeysPlugin-SDK</InkeysPluginSdkPath>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)' == 'Release'">false</UseDebugLibraries>
+    <WholeProgramOptimization Condition="'$(Configuration)' == 'Release'">true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+    <Import Project="$(InkeysPluginSdkPath)\build\Inkeys.Plugin.props" Condition="'$(InkeysPluginSdkPath)' != '' and Exists('$(InkeysPluginSdkPath)\build\Inkeys.Plugin.props')" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <TargetName>PrintSaving</TargetName>
+    <TargetExt>.dll</TargetExt>
+    <OutDir>$(ProjectDir)out\$(Configuration)\$(Platform)\</OutDir>
+    <IntDir>$(ProjectDir)out\obj\$(Configuration)\$(Platform)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)' == 'Debug'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;PRINTSAVING_EXPORTS;_WIN32_WINNT=0x0601;WINVER=0x0601;NTDDI_VERSION=0x06010000;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <ModuleDefinitionFile>src\PrintSaving.def</ModuleDefinitionFile>
+      <MinimumRequiredVersion>6.01</MinimumRequiredVersion>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)' == 'Release'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;PRINTSAVING_EXPORTS;_WIN32_WINNT=0x0601;WINVER=0x0601;NTDDI_VERSION=0x06010000;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <DebugInformationFormat>None</DebugInformationFormat>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <ModuleDefinitionFile>src\PrintSaving.def</ModuleDefinitionFile>
+      <MinimumRequiredVersion>6.01</MinimumRequiredVersion>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="src\abi.h" />
+    <ClInclude Include="src\InkBridge.h" />
+    <ClInclude Include="src\MiniJson.h" />
+    <ClInclude Include="src\TargetWin7.h" />
+    <ClInclude Include="src\UInkProbe.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\InkBridge.cpp" />
+    <ClCompile Include="src\MiniJson.cpp" />
+    <ClCompile Include="src\PrintSaving.cpp" />
+    <ClCompile Include="src\UInkProbe.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="src\PrintSaving.def" />
+    <None Include="plugin.json">
+      <InkeysPluginContent>true</InkeysPluginContent>
+    </None>
+    <None Include="settings.json">
+      <InkeysPluginContent>true</InkeysPluginContent>
+    </None>
+    <None Include="icon.png">
+      <InkeysPluginContent>true</InkeysPluginContent>
+    </None>
+    <None Include="icons\save.svg">
+      <InkeysPluginContent>true</InkeysPluginContent>
+    </None>
+    <None Include="README.md" />
+    <None Include="LICENSE" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(InkeysPluginSdkPath)\build\Inkeys.Plugin.targets" Condition="'$(InkeysPluginSdkPath)' != '' and Exists('$(InkeysPluginSdkPath)\build\Inkeys.Plugin.targets')" />
+  </ImportGroup>
+  <!-- Release 构建后把插件内容与本架构的 DLL 汇总到 out\Release\printsaving.inkeys\，可直接复制到 Inkeys\Plugin\ 下。 -->
+  <Target Name="PrintSavingPackage" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <PrintSavingPackageDir>$(ProjectDir)out\Release\printsaving.inkeys\</PrintSavingPackageDir>
+      <PrintSavingBinArch Condition="'$(Platform)' == 'Win32'">x86</PrintSavingBinArch>
+      <PrintSavingBinArch Condition="'$(Platform)' == 'x64'">x64</PrintSavingBinArch>
+      <PrintSavingBinArch Condition="'$(Platform)' == 'ARM64'">arm64</PrintSavingBinArch>
+    </PropertyGroup>
+    <MakeDir Directories="$(PrintSavingPackageDir);$(PrintSavingPackageDir)bin\$(PrintSavingBinArch);$(PrintSavingPackageDir)icons" />
+    <Copy SourceFiles="$(ProjectDir)plugin.json;$(ProjectDir)settings.json;$(ProjectDir)icon.png;$(ProjectDir)LICENSE" DestinationFolder="$(PrintSavingPackageDir)" Retries="5" RetryDelayMilliseconds="200" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(ProjectDir)icons\save.svg" DestinationFolder="$(PrintSavingPackageDir)icons" Retries="5" RetryDelayMilliseconds="200" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(OutDir)PrintSaving.dll" DestinationFolder="$(PrintSavingPackageDir)bin\$(PrintSavingBinArch)" Retries="5" RetryDelayMilliseconds="200" />
+  </Target>
+</Project>

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "type": "section",
+      "title": { "zh-CN": "自动保存与恢复", "en-US": "Auto save and restore" }
+    },
+    {
+      "id": "auto-ppt",
+      "type": "toggle",
+      "title": { "zh-CN": "自动保存并恢复 PPT 批注", "en-US": "Auto-save and restore PowerPoint annotations" },
+      "description": {
+        "zh-CN": "开启后，插件会把正在放映的 PPT 墨迹自动保存为快照；下次启动 Inkeys 并再次放映同一份文稿时自动恢复批注。仅在启动 Inkeys 时恢复，修改本开关不会立即改变本次已恢复的内容。",
+        "en-US": "When on, PowerPoint ink is snapshotted automatically while you present, and restored the next time Inkeys starts and the same presentation opens. Restore happens only at Inkeys startup."
+      },
+      "default": true
+    },
+    {
+      "id": "auto-whiteboard",
+      "type": "toggle",
+      "title": { "zh-CN": "自动保存并恢复白板批注", "en-US": "Auto-save and restore whiteboard annotations" },
+      "description": {
+        "zh-CN": "开启后，插件会把白板板书自动保存为快照；下次启动 Inkeys 时自动恢复到白板。白板只保留最新一份快照，恢复后由 Inkeys 继续写入，直到快照被新板书覆盖或被清除。",
+        "en-US": "When on, whiteboard ink is snapshotted automatically and restored into the whiteboard the next time Inkeys starts. Only the latest whiteboard snapshot is kept; after restoring, Inkeys keeps writing to it until it is replaced or cleared."
+      },
+      "default": true
+    },
+    {
+      "type": "section",
+      "title": { "zh-CN": "手动保存", "en-US": "Manual save" }
+    },
+    {
+      "id": "save-dir",
+      "type": "text",
+      "title": { "zh-CN": "保存位置", "en-US": "Save folder" },
+      "description": {
+        "zh-CN": "点击主栏“保存墨迹”时，.uink 文件写入此文件夹。留空使用插件数据目录下的 Saved 文件夹；相对路径以插件数据目录为基准。",
+        "en-US": "Folder that receives .uink files when Save ink is clicked. Leave empty to use the Saved folder inside the plugin data directory; relative paths are resolved against the plugin data directory."
+      },
+      "maxLength": 512,
+      "default": ""
+    },
+    {
+      "id": "last-save",
+      "type": "text",
+      "title": { "zh-CN": "上次保存", "en-US": "Last save" },
+      "description": {
+        "zh-CN": "显示上一次手动保存的结果与位置，由插件自动更新，只读。",
+        "en-US": "Result and location of the last manual save. Updated by the plugin; read-only."
+      },
+      "maxLength": 512,
+      "default": ""
+    },
+    {
+      "type": "button",
+      "id": "clear-snapshots",
+      "title": { "zh-CN": "清除自动保存的快照", "en-US": "Clear auto-saved snapshots" },
+      "label": { "zh-CN": "立即清除", "en-US": "Clear now" },
+      "description": {
+        "zh-CN": "删除插件自动保存的全部白板与 PPT 墨迹快照，并取消尚未执行的恢复。清除后，只有之后新写的墨迹才会再次自动保存。",
+        "en-US": "Deletes all auto-saved whiteboard and PowerPoint ink snapshots and cancels a pending restore. Only ink written afterwards is saved again."
+      }
+    },
+    {
+      "type": "note",
+      "text": {
+        "zh-CN": "自动保存与恢复依赖 Inkeys 的 UInk 墨迹存储与会话恢复：Inkeys 按固定间隔把墨迹写入 Inkeys\\Save\\Ink，插件随即将最新墨迹复制为快照；恢复在下次启动 Inkeys 时由它的恢复扫描完成。Windows 7 请使用与系统位数一致的 Inkeys 和本插件（32 位用 x86，64 位用 x64）。",
+        "en-US": "Auto save and restore rely on Inkeys' UInk ink storage and crash-recovery sessions: Inkeys writes ink to Inkeys\\Save\\Ink periodically, the plugin copies the latest ink into snapshots, and Inkeys' recovery scan adopts them on the next start. On Windows 7 use the build matching your Inkeys architecture (x86 for 32-bit, x64 for 64-bit)."
+      }
+    }
+  ]
+}

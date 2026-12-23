@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "id": "printsaving.inkeys",
+  "name": "PrintSaving",
+  "version": "0.1.0",
+  "license": "GPL-3.0-only",
+  "sdk": "0.2.0",
+  "authors": [
+    { "name": "ArcLight" }
+  ],
+  "description": "Adds a Save ink button to the main bar that saves the current whiteboard ink and PowerPoint annotations as UInk (.uink) files, and provides switches to automatically save and restore PowerPoint and whiteboard annotations when the same presentation opens next time. Native C++ plugin for Windows 7 SP1 and later (x86 and x64).",
+  "icon": "icon.png",
+  "settings": "settings.json",
+  "entry": {
+    "type": "native",
+    "win32": "bin/x86/PrintSaving.dll",
+    "x64": "bin/x64/PrintSaving.dll"
+  },
+  "locales": {
+    "zh-CN": {
+      "name": "PrintSaving 批注保存",
+      "description": "在主栏添加“保存墨迹”按钮，把当前白板板书与 PPT 批注保存为 UInk（.uink）文件；并在插件设置中提供“自动保存并恢复 PPT 批注 / 白板批注”开关，下次打开同一份 PPT 或继续白板时可自动恢复墨迹。原生 C++ 插件，兼容 Windows 7 SP1 及更高版本（32/64 位），无需安装 .NET 或 VC++ 运行库。"
+    }
+  }
+}
